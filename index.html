@@ -17,7 +17,7 @@
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:76px;color-scheme:dark}
 body{margin:0;background:var(--bg);color:var(--ink);font:300 17px/1.6 "Nunito Sans","Avenir Next","Avenir",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
-img,video{display:block;max-width:100%}
+img,video{display:block;max-width:100%;height:auto}
 a{color:inherit}
 h1,h2,h3{font-weight:800;line-height:1.05;margin:0;letter-spacing:.01em}
 .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
@@ -75,30 +75,29 @@ section{padding:88px 0}
 </section>
 
 <style>
-.album .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
-.album .cover{border-radius:4px;box-shadow:0 30px 80px rgba(0,0,0,.6);width:100%;aspect-ratio:1;object-fit:cover}
-.album h2{font-size:clamp(34px,5vw,58px);letter-spacing:.02em}
-.album .out{display:inline-block;margin:18px 0 6px;color:var(--lime);font-weight:800;letter-spacing:.1em;font-size:22px}
-.album .meta{color:var(--mute);margin:0 0 24px}
-.album .links{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:24px}
-.spot{width:100%;height:352px;border:0;border-radius:12px;background:var(--bg2)}
-@media(max-width:820px){.album .grid{grid-template-columns:minmax(0,1fr);gap:28px;text-align:center}.album .links{justify-content:center}}
+.album{text-align:center}
+.album .in{max-width:760px;margin:0 auto}
+.album .label{color:var(--mute);font-size:16px;letter-spacing:.08em;margin:0 0 10px}
+.album h2{font-size:clamp(32px,5vw,54px);letter-spacing:.02em}
+.album .out{display:block;margin:14px 0 30px;color:var(--lime);font-weight:800;letter-spacing:.12em;font-size:22px}
+.album .cover{width:min(400px,100%);aspect-ratio:1;object-fit:cover;margin:0 auto;border-radius:4px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.album .meta{color:var(--mute);margin:26px 0 22px}
+.album .links{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-bottom:36px}
+.spot{display:block;width:100%;height:760px;border:0;border-radius:12px;background:var(--bg2)}
 </style>
 <section class="album" id="album">
-  <div class="wrap grid">
+  <div class="wrap in">
+    <p class="label">THE ALBUM</p>
+    <h2>HONESTLY I THINK I'M HAPPY</h2>
+    <span class="out">OUT NOW</span>
     <img class="cover" src="assets/img/album-cover.jpg" width="1200" height="1200" alt="JUNO VINE – Honestly I Think I'm Happy album cover: a pen sketch of a face">
-    <div>
-      <p class="kicker" style="text-align:inherit;margin:0 0 10px;color:var(--mute);font-size:16px">THE ALBUM</p>
-      <h2>HONESTLY I THINK I'M HAPPY</h2>
-      <span class="out">OUT NOW</span>
-      <p class="meta">10 songs · Written, produced, recorded &amp; performed by JUNO VINE</p>
-      <div class="links">
-        <a class="pill" href="https://open.spotify.com/album/2OXjRbYo4HPcaXFQqiR8dr">Listen on Spotify</a>
-        <a class="pill ghost" href="https://music.apple.com/il/artist/juno-vine/1549274105">Apple Music</a>
-        <a class="pill ghost" href="https://www.youtube.com/channel/UCqSpc5ll74cxWkU53EWC-qQ">YouTube</a>
-      </div>
-      <iframe class="spot" title="Honestly I Think I'm Happy on Spotify" src="https://open.spotify.com/embed/album/2OXjRbYo4HPcaXFQqiR8dr?utm_source=generator&amp;theme=0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+    <p class="meta">10 songs · Written, produced, recorded &amp; performed by JUNO VINE</p>
+    <div class="links">
+      <a class="pill" href="https://open.spotify.com/album/2OXjRbYo4HPcaXFQqiR8dr">Listen on Spotify</a>
+      <a class="pill ghost" href="https://music.apple.com/il/artist/juno-vine/1549274105">Apple Music</a>
+      <a class="pill ghost" href="https://www.youtube.com/channel/UCqSpc5ll74cxWkU53EWC-qQ">YouTube</a>
     </div>
+    <iframe class="spot" title="Honestly I Think I'm Happy on Spotify" src="https://open.spotify.com/embed/album/2OXjRbYo4HPcaXFQqiR8dr?utm_source=generator&amp;theme=0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
   </div>
 </section>
 
@@ -112,7 +111,7 @@ section{padding:88px 0}
 
 <style>
 .vids{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 24px}
-.vid h3{font-size:clamp(18px,1.8vw,22px);letter-spacing:.03em;margin:0 0 12px}
+.vid h3{font-size:clamp(18px,1.8vw,22px);letter-spacing:.03em;margin:0 0 12px;text-align:center}
 .yt{position:relative;display:block;width:100%;aspect-ratio:16/9;border:0;padding:0;border-radius:6px;overflow:hidden;cursor:pointer;background:#222 center/cover no-repeat}
 .yt::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,rgba(0,0,0,.45))}
 .yt span{position:absolute;inset:0;margin:auto;width:68px;height:48px;border-radius:14px;background:rgba(0,0,0,.7);z-index:1;transition:background .15s}
@@ -164,30 +163,26 @@ audio{width:100%;margin-top:14px}
 </section>
 
 <style>
-.bio .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:56px;align-items:start}
-.bio h2{font-size:clamp(34px,5vw,58px);margin-bottom:12px}
+.bio{text-align:center}
+.bio .in{max-width:720px;margin:0 auto}
+.bio h2{font-size:clamp(34px,5vw,58px);margin-bottom:14px}
 .bio .roles{color:var(--lime);font-weight:700;margin:0 0 6px}
-.bio .base{color:var(--mute);margin:0}
-.bio p{margin:0 0 1.1em;max-width:62ch}
-.bio .lead{font-size:20px;font-weight:400}
-.bio figure{margin:0;position:sticky;top:96px}
+.bio .base{color:var(--mute);margin:0 0 36px}
+.bio figure{margin:0 auto 40px;width:min(380px,100%)}
 .bio figure img{width:100%;border-radius:4px}
-@media(max-width:820px){.bio .cols{grid-template-columns:minmax(0,1fr);gap:32px}.bio figure{position:static}}
+.bio p{margin:0 auto 1.1em;max-width:62ch}
+.bio .lead{font-size:20px;font-weight:400}
 </style>
 <section class="bio" id="bio">
-  <div class="wrap cols">
-    <div>
-      <h2>BIO</h2>
-      <p class="roles">Musician • Producer • Songwriter • Composer • Multi-instrumentalist</p>
-      <p class="base">JUNO VINE (Jonathan Weinreich) · Based in Tel Aviv / Los Angeles</p>
-      <figure style="margin-top:32px"><img src="assets/img/photo-1.jpg" width="1131" height="1400" alt="JUNO VINE seated on a black bench against a pale wall" loading="lazy"></figure>
-    </div>
-    <div>
-      <p class="lead">Growing up between Melville, New York and Tel Aviv, JUNO VINE naturally absorbed a wide range of musical styles and cultural influences.</p>
+  <div class="wrap in">
+    <h2>BIO</h2>
+    <p class="roles">Musician • Producer • Songwriter • Composer • Multi-instrumentalist</p>
+    <p class="base">JUNO VINE (Jonathan Weinreich) · Based in Tel Aviv / Los Angeles</p>
+    <figure><img src="assets/img/photo-1.jpg" width="1131" height="1400" alt="JUNO VINE seated on a black bench against a pale wall" loading="lazy"></figure>
+    <p class="lead">Growing up between Melville, New York and Tel Aviv, JUNO VINE naturally absorbed a wide range of musical styles and cultural influences.</p>
       <p>His work as a producer and composer for artists, theater, and film has shaped a distinctive sonic identity that blends emotional depth with cinematic sound design. Through his music and storytelling, JUNO explores themes of self-esteem, self-criticism, authenticity, fulfillment, and the search for meaning in an increasingly complex world. His signature sound merges warm acoustic instruments with electronic, industrial, and organic textures, anchored by honest, straightforward lyrics.</p>
       <p>Following the launch of his solo project, JUNO's debut single “FEVER” — along with songs like “2020,” “LOVE ON A BOAT,” and “SOMEONE TO LOSE” — gained wide attention, being featured across playlists, blogs, and international magazines. His cover of “IF IT MAKES YOU HAPPY” also received notable acclaim for its heartfelt and cinematic reinterpretation.</p>
       <p>In January 2026 JUNO released his debut full-length album, <strong>“Honestly I Think I'm Happy”</strong> — ten songs entirely written, composed, produced, recorded, and performed by himself in his Tel Aviv studio. He is now at work on his second album.</p>
-    </div>
   </div>
 </section>
 
