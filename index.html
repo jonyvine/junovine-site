@@ -161,7 +161,7 @@ audio{width:100%;margin-top:14px}
     <div class="player">
       <div>
         <img src="assets/img/photo-2.jpg" width="1049" height="1400" alt="JUNO VINE portrait in shadow" loading="lazy">
-        <p class="now" id="now">BULLET 041125<small>JUNO VINE · Upcoming demos</small></p>
+        <p class="now" id="now">BULLET 050426<small>JUNO VINE · Upcoming demos</small></p>
         <audio id="aud" controls preload="none"></audio>
       </div>
       <ol class="tracks" id="tracks"></ol>
@@ -255,10 +255,12 @@ audio{width:100%;margin-top:14px}
 
   // Demos — add each file name in assets/audio/ when the audio arrives
   const demos = [
-    ["BULLET 041125","3:06",""],["BAD LUCK LOSER","3:02",""],["YOU DONT GET TO L…","3:30",""],
-    ["TRAIN 210725","3:22",""],["VIBE KILL 141025","3:07",""],["DONT WORRY BABY","3:32",""],
-    ["PRETTY EYES 201024","3:09",""],["EGO 270725","2:53",""],["ROLLERCOASTER","2:58",""],
-    ["LENNY IDEA 240523","4:11",""],["WEEKENDS 280725","2:15",""],["DO IT AGAIN 250924","2:49",""]
+    ["BULLET 050426","3:06","bullet.mp3"],["BAD LUCK LOSER 280524","3:02","bad-luck-loser.mp3"],
+    ["YOU DONT GET TO LEAVE ME 050426","3:30","you-dont-get-to-leave-me.mp3"],["TRAIN 220126","3:22","train.mp3"],
+    ["VIBE KILL 141025","3:07","vibe-kill.mp3"],["DONT WORRY BABY 250925","3:32","dont-worry-baby.mp3"],
+    ["PRETTY EYES 041125","3:09","pretty-eyes.mp3"],["EGO 270725","2:53","ego.mp3"],
+    ["ROLLERCOASTER 040924","2:58","rollercoaster.mp3"],["LENNY IDEA 240523","4:11","lenny-idea.mp3"],
+    ["WEEKENDS 280725","2:15","weekends.mp3"],["WOULDNT YOU 081125","3:40","wouldnt-you.mp3"]
   ];
   const list = document.getElementById("tracks"), aud = document.getElementById("aud"), now = document.getElementById("now");
   list.innerHTML = demos.map(([t,d,f],i) =>
@@ -266,13 +268,17 @@ audio{width:100%;margin-top:14px}
   const ready = demos.filter(d => d[2]).length;
   document.getElementById("dnote").textContent = ready ? "" : "Audio coming soon.";
   if (!ready) aud.hidden = true;
+  const play = i => {
+    const [t,,f] = demos[i];
+    list.querySelectorAll("li").forEach((li,j) => li.classList.toggle("on", j === i));
+    now.firstChild.textContent = t;
+    aud.src = "assets/audio/" + f; aud.dataset.i = i; aud.play().catch(() => {});
+  };
+  if (ready) { aud.src = "assets/audio/" + demos[0][2]; aud.dataset.i = 0; aud.preload = "none"; }
+  aud.addEventListener("ended", () => { const n = +aud.dataset.i + 1; if (n < demos.length) play(n); });
   list.addEventListener("click", e => {
     const b = e.target.closest("button"); if (!b || b.disabled) return;
-    const [t,,f] = demos[+b.dataset.i];
-    list.querySelectorAll("li").forEach(li => li.classList.remove("on"));
-    b.parentElement.classList.add("on");
-    now.firstChild.textContent = t;
-    aud.src = "assets/audio/" + f; aud.play().catch(() => {});
+    play(+b.dataset.i);
   });
 
   // Reveal on scroll
